@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PM2.5 Geo Processor POC</title>
+    <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <aside id="sidebar">
+        <h1>PM2.5 Geo Processor</h1>
+        <p class="subtitle">Local spare-capacity POC · interpolated heatmap</p>
+
+        <div id="errorBanner" class="error-banner" hidden>
+          <span id="errorText">API unavailable.</span>
+          <button id="retryBtn" type="button">Retry</button>
+        </div>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>Current status</h2>
+            <span id="loadingDot" class="loading-dot" title="Loading" hidden></span>
+          </div>
+          <div id="status">Loading…</div>
+          <div class="refreshed-row">
+            <span id="lastRefreshed" class="muted">Last refreshed: —</span>
+          </div>
+          <button id="refreshBtn" type="button">Refresh now</button>
+        </section>
+
+        <section class="card">
+          <h2>Job queue</h2>
+          <div id="jobStatus" class="muted">Loading…</div>
+        </section>
+
+        <section class="card">
+          <h2>Layers</h2>
+          <label><input type="checkbox" id="surfaceLayerToggle" checked /> PM2.5 heatmap</label>
+          <label><input type="checkbox" id="stationLayerToggle" checked /> Stations</label>
+          <label class="muted opacity-row">
+            Heatmap opacity
+            <input type="range" id="opacitySlider" min="0" max="100" value="72" />
+          </label>
+        </section>
+
+        <section class="card">
+          <h2>Selected point</h2>
+          <div id="selectedPoint" class="muted">Click anywhere on the map.</div>
+          <div id="pointChart"></div>
+        </section>
+
+        <section class="card legend">
+          <h2>PM2.5 (µg/m³)</h2>
+          <div class="legend-bar"></div>
+          <div class="legend-scale">
+            <span>0</span><span>15</span><span>25</span><span>37.5</span><span>75</span><span>150+</span>
+          </div>
+          <div class="legend-labels muted">
+            <span>good</span><span>moderate</span><span>unhealthy</span><span>very</span>
+          </div>
+        </section>
+      </aside>
+      <main>
+        <div id="map"></div>
+      </main>
+    </div>
+
+    <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

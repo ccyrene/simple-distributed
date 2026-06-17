@@ -1,0 +1,92 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: pm25geo
+      POSTGRES_USER: pm25
+      POSTGRES_PASSWORD: pm25
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/postgres-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pm25 -d pm25geo"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build:
+      context: ./backend
+    environment:
+      DATABASE_URL: postgresql://pm25:pm25@db:5432/pm25geo
+      REDIS_URL: redis://redis:6379/0
+      PM25_STREAM: pm25_jobs
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker:
+    build:
+      context: ./worker
+    command: ["python", "-m", "app.processor"]
+    environment:
+      DATABASE_URL: postgresql://pm25:pm25@db:5432/pm25geo
+      REDIS_URL: redis://redis:6379/0
+      PM25_STREAM: pm25_jobs
+      CONSUMER_GROUP: pm25_processors
+      CONSUMER_NAME: worker-1
+      AREAS_GEOJSON: /data/areas.geojson
+    volumes:
+      - ./data/sample:/data:ro
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  producer:
+    build:
+      context: ./worker
+    command: ["python", "-m", "app.producer", "--loop", "--interval", "20"]
+    environment:
+      DATABASE_URL: postgresql://pm25:pm25@db:5432/pm25geo
+      REDIS_URL: redis://redis:6379/0
+      PM25_STREAM: pm25_jobs
+      AREAS_GEOJSON: /data/areas.geojson
+    volumes:
+      - ./data/sample:/data:ro
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      worker:
+        condition: service_started
+
+  frontend:
+    image: nginx:1.27-alpine
+    ports:
+      - "5173:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+    depends_on:
+      - api
+
+volumes:
+  pgdata:

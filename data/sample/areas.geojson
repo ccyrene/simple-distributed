@@ -1,0 +1,104 @@
+{
+  "type": "FeatureCollection",
+  "name": "pm25_demo_areas",
+  "note": "Simplified, hand-authored province-shaped polygons for the local POC. Not official administrative boundaries. Each polygon is designed to contain the synthetic demo station points in worker/app/sample_data.py. Replace with official province/district boundaries for production.",
+  "crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "area_id": "bangkok", "area_name": "Bangkok", "area_type": "demo_area" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [100.33, 13.72], [100.40, 13.85], [100.52, 13.93], [100.65, 13.90],
+          [100.78, 13.80], [100.86, 13.66], [100.80, 13.52], [100.66, 13.48],
+          [100.52, 13.50], [100.40, 13.56], [100.34, 13.63], [100.33, 13.72]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "area_id": "chiang_mai", "area_name": "Chiang Mai", "area_type": "demo_area" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [98.10, 18.05], [98.25, 18.70], [98.30, 19.20], [98.55, 19.80],
+          [98.75, 20.15], [99.00, 19.95], [99.15, 19.40], [99.20, 18.85],
+          [99.10, 18.30], [98.95, 17.85], [98.70, 17.30], [98.45, 17.55],
+          [98.25, 17.80], [98.10, 18.05]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "area_id": "chiang_rai", "area_name": "Chiang Rai", "area_type": "demo_area" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [99.35, 19.30], [99.45, 19.95], [99.65, 20.40], [99.95, 20.45],
+          [100.30, 20.15], [100.55, 19.75], [100.40, 19.35], [100.10, 19.10],
+          [99.75, 19.05], [99.50, 19.10], [99.35, 19.30]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "area_id": "lampang", "area_name": "Lampang", "area_type": "demo_area" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [98.95, 17.35], [99.05, 18.05], [99.20, 18.70], [99.45, 19.05],
+          [99.75, 18.85], [99.95, 18.40], [100.30, 18.00], [100.10, 17.55],
+          [99.75, 17.25], [99.40, 17.20], [99.10, 17.25], [98.95, 17.35]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "area_id": "khon_kaen", "area_name": "Khon Kaen", "area_type": "demo_area" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [101.75, 15.95], [101.85, 16.55], [102.10, 16.95], [102.45, 17.05],
+          [102.85, 16.95], [103.20, 16.65], [103.30, 16.20], [103.05, 15.75],
+          [102.65, 15.55], [102.25, 15.60], [101.95, 15.75], [101.75, 15.95]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "area_id": "chon_buri", "area_name": "Chon Buri", "area_type": "demo_area" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [100.78, 12.55], [100.82, 13.05], [100.92, 13.45], [101.18, 13.40],
+          [101.45, 13.10], [101.70, 12.78], [101.52, 12.42], [101.20, 12.50],
+          [100.98, 12.48], [100.78, 12.55]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "area_id": "songkhla", "area_name": "Songkhla", "area_type": "demo_area" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [100.25, 6.45], [100.30, 7.00], [100.45, 7.55], [100.70, 7.80],
+          [100.95, 7.60], [101.15, 7.20], [101.05, 6.75], [100.80, 6.50],
+          [100.55, 6.40], [100.25, 6.45]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "area_id": "phuket", "area_name": "Phuket", "area_type": "demo_area" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [98.27, 7.78], [98.28, 7.95], [98.34, 8.15], [98.43, 8.18],
+          [98.48, 8.00], [98.45, 7.82], [98.40, 7.72], [98.32, 7.74], [98.27, 7.78]
+        ]]
+      }
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: geo-batch-1
+  namespace: geo-spare
+  labels: { kueue.x-k8s.io/queue-name: geo-lq }
+spec:
+  suspend: true
+  parallelism: 1
+  completions: 1
+  backoffLimit: 0
+  template:
+    metadata: { labels: { app: geo-batch } }
+    spec:
+      priorityClassName: geo-spare-low
+      terminationGracePeriodSeconds: 0
+      restartPolicy: Never
+      containers:
+      - name: work
+        image: redis:7-alpine
+        command: ["sh","-c","echo processing PM2.5 tile; sleep 25; echo done"]
+        resources: { requests: { cpu: "3", memory: "64Mi" } }
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: geo-batch-2
+  namespace: geo-spare
+  labels: { kueue.x-k8s.io/queue-name: geo-lq }
+spec:
+  suspend: true
+  parallelism: 1
+  completions: 1
+  backoffLimit: 0
+  template:
+    metadata: { labels: { app: geo-batch } }
+    spec:
+      priorityClassName: geo-spare-low
+      terminationGracePeriodSeconds: 0
+      restartPolicy: Never
+      containers:
+      - name: work
+        image: redis:7-alpine
+        command: ["sh","-c","echo processing PM2.5 tile; sleep 25; echo done"]
+        resources: { requests: { cpu: "3", memory: "64Mi" } }
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: geo-batch-3
+  namespace: geo-spare
+  labels: { kueue.x-k8s.io/queue-name: geo-lq }
+spec:
+  suspend: true
+  parallelism: 1
+  completions: 1
+  backoffLimit: 0
+  template:
+    metadata: { labels: { app: geo-batch } }
+    spec:
+      priorityClassName: geo-spare-low
+      terminationGracePeriodSeconds: 0
+      restartPolicy: Never
+      containers:
+      - name: work
+        image: redis:7-alpine
+        command: ["sh","-c","echo processing PM2.5 tile; sleep 25; echo done"]
+        resources: { requests: { cpu: "3", memory: "64Mi" } }
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: geo-batch-4
+  namespace: geo-spare
+  labels: { kueue.x-k8s.io/queue-name: geo-lq }
+spec:
+  suspend: true
+  parallelism: 1
+  completions: 1
+  backoffLimit: 0
+  template:
+    metadata: { labels: { app: geo-batch } }
+    spec:
+      priorityClassName: geo-spare-low
+      terminationGracePeriodSeconds: 0
+      restartPolicy: Never
+      containers:
+      - name: work
+        image: redis:7-alpine
+        command: ["sh","-c","echo processing PM2.5 tile; sleep 25; echo done"]
+        resources: { requests: { cpu: "3", memory: "64Mi" } }
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: geo-batch-5
+  namespace: geo-spare
+  labels: { kueue.x-k8s.io/queue-name: geo-lq }
+spec:
+  suspend: true
+  parallelism: 1
+  completions: 1
+  backoffLimit: 0
+  template:
+    metadata: { labels: { app: geo-batch } }
+    spec:
+      priorityClassName: geo-spare-low
+      terminationGracePeriodSeconds: 0
+      restartPolicy: Never
+      containers:
+      - name: work
+        image: redis:7-alpine
+        command: ["sh","-c","echo processing PM2.5 tile; sleep 25; echo done"]
+        resources: { requests: { cpu: "3", memory: "64Mi" } }
+---

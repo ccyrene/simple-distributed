@@ -1,0 +1,17 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata: { name: pm25-geo-scaler, namespace: geo-spare }
+spec:
+  scaleTargetRef: { name: pm25-geo-processor }
+  pollingInterval: 5
+  cooldownPeriod: 15
+  minReplicaCount: 0
+  maxReplicaCount: 5
+  triggers:
+  - type: redis
+    metadata:
+      address: redis-svc.geo-spare.svc.cluster.local:6379
+      listName: geojobs
+      listLength: "2"
+      databaseIndex: "0"
+      enableTLS: "false"

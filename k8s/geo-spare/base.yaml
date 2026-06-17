@@ -1,0 +1,82 @@
+# Phase 4/5 — local spare-capacity demo (k3d).
+# Namespace + PriorityClasses + in-cluster Redis queue + a low-priority geo
+# processor (driven by KEDA, see scaledobject.yaml) + a high-priority
+# "production" workload used to demonstrate preemption.
+apiVersion: v1
+kind: Namespace
+metadata: { name: geo-spare }
+---
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata: { name: production-high }
+value: 1000000
+globalDefault: false
+description: "Production - high priority, preempts geo jobs"
+---
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata: { name: geo-spare-low }
+value: 100
+globalDefault: false
+preemptionPolicy: Never            # geo NEVER preempts others — it only uses spare capacity
+description: "Geo spare-capacity - low priority, preemptible, never preempts"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: redis, namespace: geo-spare }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: redis } }
+  template:
+    metadata: { labels: { app: redis } }
+    spec:
+      containers:
+      - name: redis
+        image: redis:7-alpine
+        ports: [ { containerPort: 6379 } ]
+        resources: { requests: { cpu: "50m", memory: "64Mi" } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: redis-svc, namespace: geo-spare }
+spec:
+  selector: { app: redis }
+  ports: [ { port: 6379, targetPort: 6379 } ]
+---
+# Low-priority geo processor. CPU request is deliberately large (3) so a handful
+# of replicas fills the node and contention/preemption is easy to observe.
+# Replace the sleep command with the real PM2.5 processor for a production build.
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: pm25-geo-processor, namespace: geo-spare, labels: { tier: geo } }
+spec:
+  replicas: 0                       # KEDA drives this from the Redis queue length
+  selector: { matchLabels: { app: pm25-geo-processor } }
+  template:
+    metadata: { labels: { app: pm25-geo-processor, tier: geo } }
+    spec:
+      priorityClassName: geo-spare-low
+      terminationGracePeriodSeconds: 0
+      containers:
+      - name: proc
+        image: redis:7-alpine
+        command: ["sh","-c","echo 'PM2.5 geo processor working on spare capacity'; sleep 100000"]
+        resources: { requests: { cpu: "3", memory: "64Mi" } }
+---
+# Stand-in for a production workload. Scale up by hand to simulate a burst.
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: production-app, namespace: geo-spare, labels: { tier: production } }
+spec:
+  replicas: 0
+  selector: { matchLabels: { app: production-app } }
+  template:
+    metadata: { labels: { app: production-app, tier: production } }
+    spec:
+      priorityClassName: production-high
+      terminationGracePeriodSeconds: 0   # free capacity immediately on scale-down
+      containers:
+      - name: app
+        image: redis:7-alpine
+        command: ["sh","-c","echo 'PRODUCTION workload'; sleep 100000"]
+        resources: { requests: { cpu: "3", memory: "64Mi" } }
